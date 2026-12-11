@@ -10,8 +10,7 @@ const concerns: [IconName, string, string][] = [
 
 export function ConcernConversation() {
   return <div className="concerns">
-    {concerns.map(([icon, lead, point], index) => <div key={point}
-      className={`concern-step${index === 0 ? ' is-current' : ''}`}>
+    {concerns.map(([icon, lead, point]) => <div key={point} className="concern-step">
       <div className="concern">
         <div className="concern-lead"><Icon name={icon}/><p>{lead}</p></div>
         <p className="concern-point"><strong>{point}</strong></p>

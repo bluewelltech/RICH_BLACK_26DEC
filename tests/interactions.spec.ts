@@ -15,6 +15,14 @@ test('all concern bubbles appear on entry without scrolling and stay readable wh
     await expect(bubble).toHaveCSS('opacity', '1');
   }
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  const borders = await conversation.locator('.concern').evaluateAll(elements => elements.map(element => ({
+    box: getComputedStyle(element).borderTopColor,
+    tail: getComputedStyle(element, '::after').borderRightColor,
+  })));
+  for (const border of borders) {
+    expect(border.box).toMatch(/^rgba?\(0, 255, 75/);
+    expect(border.tail).toBe(border.box);
+  }
 
   const boxes = await steps.evaluateAll(elements => elements.map(element => {
     const { left, top } = element.getBoundingClientRect();
@@ -40,7 +48,7 @@ test('reduced motion makes all concern bubbles readable immediately and after a 
     await expect(bubble).toHaveCSS('opacity', '1');
   }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(bubbles.first()).toHaveCSS('animation-name', 'concern-enter');
+  await expect(bubbles.first()).toHaveCSS('animation-name', /concern-enter/);
   await page.emulateMedia({ reducedMotion: 'reduce' });
   for (const bubble of await bubbles.all()) {
     await expect(bubble).toHaveCSS('animation-name', 'none');
