@@ -1,0 +1,85 @@
+/* A conversation that unfolds as each message reaches the reading area. */
+.concerns {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(36px, 6.5svh, 64px);
+  max-width: 1000px;
+  margin: 42px auto 72px;
+  padding: 8px 12px 18px;
+}
+.concern-step {
+  --bubble-border: #ffffff26;
+  --enter-x: -38px;
+  width: min(680px, 82%);
+  margin-right: auto;
+}
+.concern-step:nth-child(even) {
+  --enter-x: 38px;
+  margin-right: 0;
+  margin-left: auto;
+}
+.concern-step.is-current { --bubble-border: #00ff4b80; }
+.concern {
+  position: relative;
+  padding: 30px 36px 34px;
+  border: 1px solid var(--bubble-border);
+  border-radius: 26px;
+  background: #141414;
+  box-shadow: 0 16px 44px #0005;
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease, transform .7s cubic-bezier(.16, 1, .3, 1), border-color .4s ease, box-shadow .4s ease;
+}
+.concern::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 32px;
+  width: 18px;
+  height: 18px;
+  background: #141414;
+  border-right: 1px solid var(--bubble-border);
+  border-bottom: 1px solid var(--bubble-border);
+  border-bottom-right-radius: 4px;
+  transform: rotate(45deg);
+  transition: border-color .4s ease;
+}
+.concern-step:nth-child(even) .concern::after { left: auto; right: 32px; }
+.concern-step.is-current .concern { box-shadow: 0 16px 44px #0005, 0 0 32px #00ff4b09; }
+.concern-lead { display: flex; align-items: center; gap: 13px; margin-bottom: 14px; }
+.concern-lead > .icon { width: 24px; height: 24px; flex-shrink: 0; color: var(--green); stroke-width: 1.5; }
+.concern-lead > p { color: #d3d3d3; font-size: 18px; line-height: 1.65; }
+.concern-point { font-size: 30px; line-height: 1.5; letter-spacing: -.9px; text-wrap: pretty; }
+.concern-point > strong { font-weight: 750; color: #fff; }
+.concerns.is-animated .concern-step:not(.is-revealed) .concern {
+  opacity: 0;
+  transform: translate3d(var(--enter-x), 24px, 0) scale(.97);
+}
+@media (max-width: 980px) {
+  .concern-step { width: 86%; }
+  .concern { padding: 28px 30px 32px; }
+  .concern-point { font-size: 27px; }
+}
+@media (max-width: 720px) {
+  .concerns { gap: clamp(24px, 3.5svh, 32px); margin: 24px auto 58px; padding: 8px 0 16px; }
+  .concern-step { width: calc(100% - 28px); --enter-x: -24px; }
+  .concern-step:nth-child(even) { --enter-x: 24px; }
+  .concern { padding: 18px 22px 20px; border-radius: 22px; }
+  .concern-lead { gap: 10px; margin-bottom: 12px; }
+  .concern-lead > .icon { width: 21px; height: 21px; }
+  .concern-lead > p { font-size: 18px; letter-spacing: -.3px; }
+  .concern-point { font-size: 23px; line-height: 1.55; letter-spacing: -.6px; }
+  .concern::after { left: 25px; }
+  .concern-step:nth-child(even) .concern::after { right: 25px; }
+}
+@media (max-width: 370px) {
+  .concern-step { width: calc(100% - 22px); }
+  .concern { padding: 17px 18px 19px; }
+  .concern-lead { gap: 8px; }
+  .concern-lead > p { font-size: 16.8px; }
+  .concern-point { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concerns .concern, .concerns .concern::after { transition: none; }
+  .concerns.is-animated .concern-step:not(.is-revealed) .concern { opacity: 1; transform: none; }
+}

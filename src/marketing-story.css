@@ -1,0 +1,127 @@
+.marketing-story { border-bottom: 1px solid var(--line); }
+.story-eyebrow { display: inline-block; padding: 7px 15px; border: 1px solid #ffffff66; border-radius: 999px; }
+.story-response { background: #050505; }
+.story-response-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 980px; margin-inline: auto; }
+.story-response-card { height: 100%; padding: 28px; border: 1px solid #ffffff24; border-radius: 22px; background: linear-gradient(145deg, #151515, #0b0b0b); }
+.story-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 29px; }
+.story-card-icon { display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid #00ff4b26; border-radius: 14px; background: #00ff4b08; color: var(--green); }
+.story-card-icon .icon { width: 27px; height: 27px; }
+.story-card-number { color: #8a8a8a; font-size: 13px; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.story-response-card h3 { font-size: 28px; line-height: 1.55; letter-spacing: -.8px; }
+.story-response-card h3 em { color: var(--green); }
+.story-response-card > p { margin-top: 19px; font-size: 17px; line-height: 1.85; color: #bfbfbf; }
+.story-response-card > p strong { font-weight: 600; }
+.story-patent-note { max-width: 980px; margin: 30px auto 0; color: #989898; font-size: 11px; line-height: 1.9; }
+
+.story-positioning { background: #0a0a0a; }
+.story-positioning-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.story-positioning-card { height: 100%; padding: 35px 31px; background: #111; border: 1px solid #ffffff24; border-radius: 22px; }
+.story-positioning-label { display: flex; align-items: center; gap: 13px; padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+.story-positioning-label > .icon { color: var(--green); }
+.story-positioning-label h3 { font-size: 18px; line-height: 1.6; letter-spacing: -.3px; }
+.story-positioning-card > p { color: #aaa; font-size: 15px; line-height: 1.85; }
+.story-positioning-card blockquote { margin-top: 25px; font-size: 27px; font-weight: 700; line-height: 1.65; letter-spacing: -.8px; word-break: keep-all; overflow-wrap: break-word; }
+.story-positioning-card blockquote em { color: var(--green); }
+.story-positioning-outcome { margin: 52px auto 0; max-width: 800px; padding-top: 38px; border-top: 1px solid var(--line); text-align: center; }
+.story-positioning-outcome p { font-size: 24px; line-height: 1.85; letter-spacing: -.5px; color: #c8c8c8; }
+.story-positioning-outcome p + p { margin-top: 15px; }
+.story-positioning-outcome p:first-child { font-size: 18px; }
+.story-positioning-outcome strong { font-weight: 700; color: var(--green); }
+
+.story-consultation { background: #050505; }
+.story-consultation-panel { max-width: 980px; margin-inline: auto; border: 1px solid #ffffff29; border-radius: 26px; padding: 52px; background: radial-gradient(ellipse at 100% 0, #00ff4b08, transparent 52%), #101010; }
+.story-consultation-panel h2 { font-size: 40px; letter-spacing: -1.7px; }
+.story-consultation-panel .section-heading > p:last-child { max-width: 720px; margin-inline: auto; font-size: 17px; }
+.story-consultation-panel .section-heading > p:last-child strong { font-weight: 650; }
+.story-consultation-break { display: none; }
+.story-consultation-steps { display: flex; flex-direction: column; gap: 13px; }
+.story-consultation-steps > li { display: flex; align-items: center; gap: 20px; min-height: 88px; padding: 20px 24px; background: #191919; border: 1px solid #ffffff20; border-radius: 15px; }
+.story-consultation-steps > li > span { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 11px; background: var(--green); color: #000; font-size: 15px; font-weight: 750; }
+.story-consultation-steps h3 { font-size: 22px; letter-spacing: -.5px; }
+.story-consultation-steps .icon { margin-left: auto; color: #777; }
+.story-consultation-reassurance { margin-top: 25px; font-size: 16px; color: #c7c7c7; line-height: 1.75; text-align: center; }
+.story-consultation-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 23px 0; padding: 31px 0; margin-top: 32px; border-block: 1px solid #ffffff25; }
+.story-consultation-facts li { display: flex; align-items: center; justify-content: center; gap: 10px; padding-inline: 14px; font-size: 16px; line-height: 1.7; font-weight: 600; }
+.story-consultation-facts li:nth-child(even) { border-left: 1px solid #ffffff25; }
+.story-consultation-facts .icon { width: 18px; height: 18px; color: var(--green); }
+.story-fact-text { color: #fff; animation: story-fact-glow 3s ease-in-out infinite; }
+@keyframes story-fact-glow {
+  0%, 20%, 100% { color: #fff; text-shadow: none; }
+  42%, 68% { color: var(--green); text-shadow: 0 0 7px #00ff4b85, 0 0 18px #00ff4b45; }
+}
+.story-consultation-eligibility { margin-top: 27px; font-size: 15px; line-height: 1.9; color: #c1c1c1; text-align: center; }
+.story-consultation-action { margin-top: 30px; text-align: center; }
+.story-consultation-button-label { display: inline-flex; align-items: center; justify-content: center; gap: 20px; }
+.story-consultation-button-label svg { height: 23px; width: 23px; }
+.story-consultation-action > p { margin-top: 15px; font-size: 12px; color: #999; }
+
+@media (max-width: 980px) {
+  .story-response-card { padding: 28px; }
+  .story-response-card h3 { font-size: 25px; }
+  .story-positioning-grid { gap: 20px; }
+  .story-positioning-card { padding: 27px; }
+  .story-positioning-card blockquote { font-size: 23px; }
+  .story-positioning-label { gap: 10px; }
+  .story-positioning-label h3 { font-size: 16px; }
+  .story-consultation-panel { padding: 38px; }
+  .story-consultation-panel h2 { font-size: 34px; }
+}
+
+@media (max-width: 720px) {
+  .story-response-grid { gap: 12px; }
+  .story-response-card { padding: 18px 15px; border-radius: 17px; }
+  .story-card-top { margin-bottom: 16px; }
+  .story-card-icon { width: 38px; height: 38px; border-radius: 11px; }
+  .story-card-icon .icon { width: 23px; height: 23px; }
+  .story-card-number { font-size: 11px; }
+  .story-response-card h3 { font-size: 19px; line-height: 1.6; letter-spacing: -.6px; }
+  .story-response-card > p { margin-top: 12px; font-size: 14px; line-height: 1.8; }
+  .story-patent-note { margin-top: 24px; font-size: 10px; line-height: 1.9; }
+  .story-positioning-grid { grid-template-columns: 1fr; gap: 17px; }
+  .story-positioning-card { padding: 27px 25px; border-radius: 18px; }
+  .story-positioning-label { margin-bottom: 20px; padding-bottom: 18px; }
+  .story-positioning-label h3 { font-size: 16px; }
+  .story-positioning-label > .icon { width: 21px; height: 21px; }
+  .story-positioning-card > p { font-size: 14px; }
+  .story-positioning-card blockquote { margin-top: 21px; font-size: 23px; line-height: 1.65; }
+  .story-positioning-outcome { margin-top: 48px; padding-top: 36px; }
+  .story-positioning-outcome p { font-size: 19px; line-height: 1.9; }
+  .story-positioning-outcome p:first-child { font-size: 16px; }
+  .story-positioning-outcome p + p { margin-top: 13px; }
+  .story-consultation-panel { padding: 32px 23px; border-radius: 20px; }
+  .story-consultation-panel h2 { font-size: 28px; letter-spacing: -1.1px; }
+  .story-consultation-panel .section-heading > p:last-child { font-size: 15px; line-height: 1.85; }
+  .story-consultation-steps { gap: 11px; }
+  .story-consultation-steps > li { padding: 18px 15px; gap: 13px; min-height: 78px; border-radius: 13px; }
+  .story-consultation-steps > li > span { width: 35px; height: 35px; font-size: 13px; border-radius: 9px; }
+  .story-consultation-steps h3 { font-size: 17px; line-height: 1.5; }
+  .story-consultation-steps .icon { display: none; }
+  .story-consultation-reassurance { margin-top: 22px; font-size: 14px; }
+  .story-consultation-facts { gap: 22px 0; padding-block: 25px; margin-top: 25px; }
+  .story-consultation-facts li { font-size: 13px; padding-inline: 8px; gap: 6px; text-align: center; }
+  .story-consultation-facts .icon { display: none; }
+  .story-consultation-eligibility { font-size: 13px; margin-top: 23px; }
+  .story-consultation-action { margin-top: 26px; }
+  .story-consultation-action .consult-link { padding-inline: 19px; }
+  .story-consultation-button-label { gap: 14px; }
+  .story-consultation-button-label svg { height: 20px; width: 20px; }
+}
+
+@media (max-width: 370px) {
+  .story-response-grid { grid-template-columns: 1fr; }
+  .story-response-card { padding: 22px; }
+  .story-response-card h3 { font-size: 22px; }
+  .story-response-card > p { font-size: 15px; }
+  .story-positioning-card { padding: 24px 20px; }
+  .story-positioning-card blockquote { font-size: 21px; }
+  .story-positioning-label h3 { font-size: 15px; }
+  .story-positioning-outcome p { font-size: 17px; }
+  .story-consultation-panel { padding: 29px 19px; }
+  .story-consultation-panel h2 { font-size: 26px; }
+  .story-consultation-steps h3 { font-size: 16px; }
+  .story-consultation-steps > li { gap: 11px; padding: 16px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-fact-text { animation: none; color: var(--green); text-shadow: none; }
+}

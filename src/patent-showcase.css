@@ -1,0 +1,30 @@
+.patent-showcase {
+  margin-top: 40px;
+}
+.patent-showcase__description { margin-top: 28px; text-align: center; font-size: 17px; line-height: 1.9; color: #c8c8c8; }
+.patent-showcase__description strong { font-weight: 700; }
+.patent-showcase__closing { margin-top: 32px; text-align: center; font-size: 18px; line-height: 1.9; color: #c8c8c8; }
+.patent-showcase__closing strong { color: #fff; text-decoration: underline; text-decoration-color: var(--green); text-underline-offset: 7px; text-decoration-thickness: 2px; }
+.patent-showcase__mobile-break { display: none; }
+.motion-rail.motion-rail--documents { --motion-rail-card: 240px; --motion-rail-image: 352px; --motion-rail-gap: 20px; }
+.motion-rail--documents .motion-rail__toolbar { width: 100%; justify-content: space-between; margin-bottom: 18px; }
+.motion-rail--documents .motion-rail__toolbar > p { font-size: 15px; font-weight: 650; line-height: 1.5; }
+.motion-rail--documents .motion-rail__toggle { margin-left: auto; }
+.motion-rail--documents .motion-rail__viewport { border-radius: 0; mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); padding-block: 5px 12px; }
+.motion-rail--documents .motion-rail__card { padding: 9px; border: 1px solid #fff; border-radius: 18px; background: #141414; }
+.motion-rail--documents .motion-rail__card img { object-fit: contain; object-position: center; background: #080808; border: 0; border-radius: 10px; }
+.motion-rail--documents .motion-rail__card > span { padding: 12px 4px 4px; font-size: 12px; color: #c8c8c8; text-align: center; }
+@media (max-width: 720px) {
+  .patent-showcase { margin-top: 32px; }
+  .patent-showcase__description { font-size: 15px; line-height: 1.9; }
+  .patent-showcase__closing { margin-top: 25px; font-size: 16px; }
+  .patent-showcase__mobile-break { display: block; }
+  .motion-rail.motion-rail--documents { --motion-rail-card: 204px; --motion-rail-image: 302px; --motion-rail-gap: 14px; }
+  .motion-rail--documents .motion-rail__toolbar { margin-bottom: 14px; }
+  .motion-rail--documents .motion-rail__toolbar > p { font-size: 14px; }
+  .motion-rail--documents .motion-rail__card { padding: 7px; border-radius: 14px; }
+  .motion-rail--documents .motion-rail__card > span { padding-top: 10px; font-size: 11px; }
+}
+@media (max-width: 370px) {
+  .patent-showcase__description { font-size: 14px; }
+}
