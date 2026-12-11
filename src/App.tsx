@@ -10,7 +10,6 @@ import { CountUp, CreativeRail } from './components/Motion';
 import { Pricing } from './components/Pricing';
 import { ConcernConversation } from './components/ConcernConversation';
 import { PatentShowcase } from './components/PatentShowcase';
-import { ExpertiseVisual } from './components/ExpertiseVisual';
 import { MarketingStory } from './components/MarketingStory';
 import { media, heroImages } from './data';
 
@@ -58,7 +57,7 @@ export default function App(){return <>
     <section id="pricing" className="section pricing-section"><div className="container"><Reveal><div className="section-heading centered"><Eyebrow>브랜드 맞춤형 특허출원 패키지</Eyebrow><h2>광고·상세페이지에 활용할<br/><span className="marker">IP 마케팅 자산을 만듭니다.</span></h2></div><Pricing/><div className="pricing-description"><p>제품의 차별화 요소를 특허 포인트로 발굴하고,<br/>브랜드에 활용할 수 있는 IP 마케팅 소재로 완성합니다.</p><p className="pricing-service-note">* 본 서비스의 특허출원은 특허청을 통해 정규 출원 절차로 진행되며, 등록변리사가 직접 수행합니다.</p></div></Reveal>
     </div></section>
 
-    <section id="expertise" className="section expertise-section"><div className="container"><Reveal><div className="expertise-layout"><ExpertiseVisual/><div className="expertise-copy"><Eyebrow>브랜드를 직접 운영하는 변리사</Eyebrow><h2>대표님에게 필요한 특허,<br/><span className="marker">소비자를 움직이게하는 특허.</span></h2><p>코스메틱·건기식 브랜드를 다수 운영하며,<br/>여러 브랜드를 성장시켜온</p><h3>변리사 출신 K-뷰티 브랜드 대표가<br/>직접 진행을 돕습니다.</h3><div className="expertise-byline"><strong>로문특허법률사무소</strong><span>대표변리사 이원택</span></div></div></div></Reveal></div></section>
+    <section id="expertise" className="section expertise-section"><div className="container"><Reveal><div className="expertise-layout"><div className="expertise-copy"><Eyebrow>브랜드를 직접 운영하는 변리사</Eyebrow><h2>대표님에게 필요한 특허,<br/><span className="marker">소비자를 움직이게하는 특허.</span></h2><p>코스메틱·건기식 브랜드를 다수 운영하며,<br/>여러 브랜드를 성장시켜온</p><h3>변리사 출신 K-뷰티 브랜드 대표가<br/>직접 진행을 돕습니다.</h3><div className="expertise-byline"><strong>로문특허법률사무소</strong><span>대표변리사 이원택</span></div></div></div></Reveal></div></section>
 
     <section id="process" className="section process-section"><div className="container"><Reveal><div className="section-heading centered"><Eyebrow>진행은 이렇게 됩니다</Eyebrow><h2>대표님은<br/><span className="marker">제품명만 알려주세요.</span></h2><p>어떤 포인트를 강조할지부터,<br/>어떤 특허를 출원하면 좋을지까지 설계해드립니다.</p></div><ol className="process-list">{([
       ['link','제품명·판매 링크 전달','지금 판매 중인 제품, 출시 전 제품 모두 좋습니다.'],
