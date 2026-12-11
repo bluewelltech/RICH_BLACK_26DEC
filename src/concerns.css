@@ -67,8 +67,8 @@
   .concern { padding: 18px 22px 20px; border-radius: 22px; }
   .concern-lead { gap: 10px; margin-bottom: 12px; }
   .concern-lead > .icon { width: 21px; height: 21px; }
-  .concern-lead > p { font-size: 18px; letter-spacing: -.3px; }
-  .concern-point { font-size: 23px; line-height: 1.55; letter-spacing: -.6px; }
+  .concern-lead > p { font-size: 16px; letter-spacing: -.3px; }
+  .concern-point { font-size: clamp(14px, 4.5vw, 21px); line-height: 1.55; letter-spacing: -.6px; }
   .concern::after { left: 25px; }
   .concern-step:nth-child(even) .concern::after { right: 25px; }
 }
@@ -76,8 +76,7 @@
   .concern-step { width: calc(100% - 22px); }
   .concern { padding: 17px 18px 19px; }
   .concern-lead { gap: 8px; }
-  .concern-lead > p { font-size: 16.8px; }
-  .concern-point { font-size: 22px; }
+  .concern-lead > p { font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .concerns .concern, .concerns .concern::after { transition: none; }
