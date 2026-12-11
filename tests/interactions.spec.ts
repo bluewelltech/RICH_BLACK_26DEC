@@ -5,24 +5,16 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
 });
 
-test('concern bubbles appear one at a time while scrolling and stay readable when revisited', async ({ page }) => {
+test('all concern bubbles appear on entry without scrolling and stay readable when revisited', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  await page.evaluate(() => document.fonts.ready);
   const conversation = page.locator('.concerns');
   const steps = conversation.locator('.concern-step');
-  await expect(conversation).toHaveClass(/is-animated/);
-  await expect(conversation.locator('.is-revealed')).toHaveCount(1);
-
-  for (let index = 0; index < 4; index++) {
-    await steps.nth(index).evaluate(element => window.scrollTo({
-      top: window.scrollY + element.getBoundingClientRect().top - window.innerHeight * 0.45,
-      behavior: 'instant',
-    }));
-    await expect(conversation.locator('.is-revealed')).toHaveCount(index + 1);
-    await expect(steps.nth(index)).toHaveClass(/is-current/);
-    await expect(steps.nth(index).locator('.concern')).toHaveCSS('opacity', '1');
+  await expect(steps).toHaveCount(4);
+  for (const bubble of await conversation.locator('.concern').all()) {
+    await expect(bubble).toHaveCSS('opacity', '1');
   }
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
 
   const boxes = await steps.evaluateAll(elements => elements.map(element => {
     const { left, top } = element.getBoundingClientRect();
@@ -32,26 +24,26 @@ test('concern bubbles appear one at a time while scrolling and stay readable whe
   expect(boxes[2].left).toBeLessThan(boxes[3].left);
   expect(boxes.every((box, index) => index === 0 || box.top > boxes[index - 1].top)).toBe(true);
 
-  await steps.first().evaluate(element => window.scrollTo({
-    top: window.scrollY + element.getBoundingClientRect().top - window.innerHeight * 0.45,
-    behavior: 'instant',
-  }));
-  await expect(steps.first()).toHaveClass(/is-current/);
-  await expect(conversation.locator('.is-revealed')).toHaveCount(4);
+  await steps.last().scrollIntoViewIfNeeded();
+  await steps.first().scrollIntoViewIfNeeded();
+  for (const bubble of await conversation.locator('.concern').all()) {
+    await expect(bubble).toHaveCSS('opacity', '1');
+  }
 });
 
 test('reduced motion makes all concern bubbles readable immediately and after a preference change', async ({ page }) => {
   await page.goto('/');
-  const conversation = page.locator('.concerns');
-  await expect(conversation).not.toHaveClass(/is-animated/);
-  await expect(conversation.locator('.is-revealed')).toHaveCount(4);
+  const bubbles = page.locator('.concerns .concern');
+  await expect(bubbles).toHaveCount(4);
+  for (const bubble of await bubbles.all()) {
+    await expect(bubble).toHaveCSS('animation-name', 'none');
+    await expect(bubble).toHaveCSS('opacity', '1');
+  }
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await expect(conversation).toHaveClass(/is-animated/);
-  await expect(conversation.locator('.is-revealed')).toHaveCount(1);
+  await expect(bubbles.first()).toHaveCSS('animation-name', 'concern-enter');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(conversation).not.toHaveClass(/is-animated/);
-  await expect(conversation.locator('.is-revealed')).toHaveCount(4);
-  for (const bubble of await conversation.locator('.concern').all()) {
+  for (const bubble of await bubbles.all()) {
+    await expect(bubble).toHaveCSS('animation-name', 'none');
     await expect(bubble).toHaveCSS('opacity', '1');
     await expect(bubble).toHaveCSS('transform', 'none');
   }

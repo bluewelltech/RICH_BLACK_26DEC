@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react';
 import { Icon, type IconName } from './Icon';
 import '../concerns.css';
 
@@ -10,51 +9,9 @@ const concerns: [IconName, string, string][] = [
 ];
 
 export function ConcernConversation() {
-  const container = useRef<HTMLDivElement>(null);
-  // The prerendered page keeps every message readable before JavaScript runs.
-  const [progress, setProgress] = useState({ enabled: false, revealed: concerns.length, current: -1 });
-
-  useEffect(() => {
-    const steps = Array.from(container.current?.querySelectorAll<HTMLElement>('.concern-step') ?? []);
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-
-    const update = () => {
-      frame = 0;
-      const enabled = !preference.matches;
-      const readingLine = window.innerHeight * 0.52;
-      let reached = 0;
-      for (const step of steps) {
-        const box = step.getBoundingClientRect();
-        if (box.top + Math.min(box.height * 0.25, 48) <= readingLine) reached++;
-      }
-      setProgress(previous => {
-        const revealed = enabled ? Math.max(previous.enabled ? previous.revealed : 0, reached) : concerns.length;
-        const current = enabled ? reached - 1 : -1;
-        if (previous.enabled === enabled && previous.revealed === revealed && previous.current === current) return previous;
-        return { enabled, revealed, current };
-      });
-    };
-    const schedule = () => { if (!frame) frame = window.requestAnimationFrame(update); };
-
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    preference.addEventListener('change', schedule);
-    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
-    if (container.current) observer?.observe(container.current);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      preference.removeEventListener('change', schedule);
-      observer?.disconnect();
-    };
-  }, []);
-
-  return <div ref={container} className={`concerns${progress.enabled ? ' is-animated' : ''}`}>
+  return <div className="concerns">
     {concerns.map(([icon, lead, point], index) => <div key={point}
-      className={`concern-step${index < progress.revealed ? ' is-revealed' : ''}${index === progress.current ? ' is-current' : ''}`}>
+      className={`concern-step${index === 0 ? ' is-current' : ''}`}>
       <div className="concern">
         <div className="concern-lead"><Icon name={icon}/><p>{lead}</p></div>
         <p className="concern-point"><strong>{point}</strong></p>
